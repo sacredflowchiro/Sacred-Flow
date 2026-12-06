@@ -226,6 +226,11 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
 .footer-bar a { color: #8a847c; text-decoration: none; }
 .footer-bar a:hover { color: var(--teal); }
 
+/* Wellness Check sign-up page */
+.wellness-page h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); }
+.wellness-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.wellness-page .form-card { margin-top: 0; box-shadow: 0 25px 60px rgba(0,0,0,0.1); }
+
 /* Simple pages (privacy, terms, not found) */
 .page { padding: clamp(3.5rem, 8vw, 6rem) 0; }
 .page h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin-bottom: 1.5rem; }
@@ -239,7 +244,7 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
   .event-ribbon { position: static; transform: none; width: auto; margin: calc(-1 * clamp(5rem, 12vw, 9rem)) -1.5rem 3rem; padding: 0.6rem 1rem; }
 }
 @media (max-width: 860px) {
-  .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
+  .about-grid, .contact-grid, .footer-grid, .wellness-grid { grid-template-columns: 1fr; }
   .service-cards { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
   .lounge-card { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
   .lounge-visual { min-height: 200px; }

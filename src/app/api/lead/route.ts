@@ -6,7 +6,18 @@ import { consentText } from "@/lib/site";
 
 const API = "https://services.leadconnectorhq.com";
 const API_VERSION = "2021-07-28";
-const LEAD_TAG = "ls - website";
+// Which tags and source each form gets. The browser only says which form it
+// is; the tags themselves are decided here so visitors can't add their own.
+// "ls - website" is on both, so the new-lead alert in Connect fires for both.
+const FORMS = {
+  contact: { source: "Website form", tags: ["ls - website"], noteTitle: "Website contact form submission" },
+  wellness: {
+    source: "Website - NET Wellness Check",
+    tags: ["ls - website", "net wellness check"],
+    noteTitle: "Signed up for the NET Wellness Check on the website (then sent on to the Wellness Check)",
+  },
+} as const;
+type FormType = keyof typeof FORMS;
 const MIN_FILL_MS = 2500; // humans take longer than this to fill the form
 
 type LeadInput = {
@@ -81,7 +92,7 @@ async function ghl(path: string, token: string, body: unknown) {
   return { ok: res.ok, status: res.status, data };
 }
 
-function buildNote(lead: LeadInput, ip: string | null): string {
+function buildNote(lead: LeadInput, ip: string | null, form: (typeof FORMS)[FormType]): string {
   const now = new Date();
   const pacific = now.toLocaleString("en-US", {
     timeZone: "America/Los_Angeles",
@@ -89,11 +100,11 @@ function buildNote(lead: LeadInput, ip: string | null): string {
     timeStyle: "short",
   });
   const lines = [
-    "Website contact form submission",
+    form.noteTitle,
     `Submitted: ${pacific} Pacific (${now.toISOString()})`,
     "",
     "Message:",
-    lead.message || "(no message)",
+    lead.message || "(none)",
     "",
     "Texting consent:",
     `- Appointment texts: ${lead.consentTransactional ? "YES, checked" : "No"}`,
@@ -134,6 +145,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: result.error }, { status: 400 });
   }
   const lead = result.lead;
+  const form = FORMS[body.formType === "wellness" ? "wellness" : "contact"];
 
   const token = process.env.GHL_PRIVATE_INTEGRATION_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;
@@ -149,7 +161,7 @@ export async function POST(request: Request) {
     lastName: lead.lastName || undefined,
     email: lead.email,
     phone: lead.phone || undefined,
-    source: "Website form",
+    source: form.source,
   });
   const contactId = (upsert.data as { contact?: { id?: string } } | null)?.contact?.id;
   if (!upsert.ok || !contactId) {
@@ -160,7 +172,7 @@ export async function POST(request: Request) {
   // 2. Add the tag. This uses the add-tags endpoint, which adds to a contact's
   //    existing tags, so a returning patient's other tags are never replaced.
   //    The new-lead alert in Connect is triggered by this tag.
-  const tag = await ghl(`/contacts/${contactId}/tags`, token, { tags: [LEAD_TAG] });
+  const tag = await ghl(`/contacts/${contactId}/tags`, token, { tags: [...form.tags] });
   if (!tag.ok) {
     console.error("[lead] add tag failed", tag.status, JSON.stringify(tag.data));
     return NextResponse.json({ ok: false, error: FAIL_MESSAGE }, { status: 502 });
@@ -169,7 +181,7 @@ export async function POST(request: Request) {
   // 3. Save the message and consent record as a note. The lead is already in
   //    Connect by now, so a failure here is logged but not shown to the visitor.
   const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || null;
-  const noteBody = { body: buildNote(lead, ip) };
+  const noteBody = { body: buildNote(lead, ip, form) };
   let note = await ghl(`/contacts/${contactId}/notes`, token, noteBody);
   if (!note.ok) note = await ghl(`/contacts/${contactId}/notes`, token, noteBody); // one retry
   if (!note.ok) {

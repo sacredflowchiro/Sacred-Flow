@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { consentText, site } from "@/lib/site";
+import { consentText, site, wellnessCheckUrl } from "@/lib/site";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -25,7 +25,12 @@ function ConsentWithLinks({ text }: { text: string }) {
   );
 }
 
-export default function ContactForm() {
+// "contact": the main contact form.
+// "wellness": the NET Wellness Check sign-up, which sends people on to the check afterwards.
+type Variant = "contact" | "wellness";
+
+export default function ContactForm({ variant = "contact" }: { variant?: Variant }) {
+  const isWellness = variant === "wellness";
   const [status, setStatus] = useState<Status>({ kind: "idle" });
   const startedAt = useRef<number>(0);
 
@@ -48,6 +53,7 @@ export default function ContactForm() {
           email: fd.get("email"),
           phone: fd.get("phone"),
           message: fd.get("message"),
+          formType: variant,
           consentTransactional: fd.get("consentTransactional") === "on",
           consentMarketing: fd.get("consentMarketing") === "on",
           website: fd.get("website"),
@@ -58,6 +64,7 @@ export default function ContactForm() {
       if (res.ok && data.ok) {
         form.reset();
         setStatus({ kind: "sent" });
+        if (isWellness) window.location.assign(wellnessCheckUrl);
       } else {
         setStatus({
           kind: "error",
@@ -70,6 +77,18 @@ export default function ContactForm() {
         message: `Sorry, we couldn't send your message. Please text or call us at ${site.phone}.`,
       });
     }
+  }
+
+  if (status.kind === "sent" && isWellness) {
+    return (
+      <div className="form-thanks" role="status">
+        <h3>Thank you! Taking you to the Wellness Check…</h3>
+        <p>
+          If it doesn&apos;t open in a few seconds,{" "}
+          <a href={wellnessCheckUrl}>click here to start the Wellness Check</a>.
+        </p>
+      </div>
+    );
   }
 
   if (status.kind === "sent") {
@@ -107,11 +126,13 @@ export default function ContactForm() {
           <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="(360) 555-0123" />
         </label>
       </div>
-      <label>
-        How can we help?
-        <textarea name="message" rows={5} maxLength={3000} />
-        <small className="hint">Please keep it general and leave out any health details. We&apos;ll talk those through in person.</small>
-      </label>
+      {!isWellness && (
+        <label>
+          How can we help?
+          <textarea name="message" rows={5} maxLength={3000} />
+          <small className="hint">Please keep it general and leave out any health details. We&apos;ll talk those through in person.</small>
+        </label>
+      )}
 
       {/* Honeypot: hidden from people, filled in by spam bots. */}
       <div className="hp" aria-hidden="true">
@@ -143,7 +164,7 @@ export default function ContactForm() {
       )}
 
       <button className="btn" type="submit" disabled={status.kind === "sending"}>
-        {status.kind === "sending" ? "Sending…" : "Submit"}
+        {status.kind === "sending" ? "Sending…" : isWellness ? "Continue to the Wellness Check" : "Submit"}
       </button>
     </form>
   );

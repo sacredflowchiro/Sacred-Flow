@@ -6,7 +6,7 @@ The site now matches the look and wording of the current sacredflow.life.
 
 - [ ] **Privacy Policy** (`src/app/privacy-policy/page.tsx`): paste the current text from sacredflow.life/privacy-policy/ word for word. The address must stay `/privacy-policy/` (A2P texting registration).
 - [ ] **Terms of Use** (`src/app/terms-of-use/page.tsx`): same, from sacredflow.life/terms-of-use/.
-- [ ] Tell Tyler or Tash before switching forms, so they can point the new-lead alert at the `ls - website` tag.
+- [ ] Tell Tyler or Tash before switching forms, so they can point the new-lead alert at the `ls - website` tag. Wellness Check sign-ups also get a `net wellness check` tag, if they want a separate follow-up for those.
 
 ## Files from Kelsey
 
