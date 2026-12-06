@@ -143,7 +143,7 @@ export default function ContactForm() {
       )}
 
       <button className="btn" type="submit" disabled={status.kind === "sending"}>
-        {status.kind === "sending" ? "Sending…" : "Send message"}
+        {status.kind === "sending" ? "Sending…" : "Submit"}
       </button>
     </form>
   );

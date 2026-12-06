@@ -1,86 +1,222 @@
-import Link from "next/link";
-import BookingCta from "@/components/BookingCta";
-import { site } from "@/lib/site";
-import { services } from "@/lib/services";
+import Image from "next/image";
+import ContactForm from "@/components/ContactForm";
+import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
+import { mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
+
+const services = [
+  {
+    title: "Chiropractic Care",
+    image: "/images/chiropractic.jpg",
+    alt: "Dr. Kelsey adjusting a patient's upper back",
+    text: "An intentional approach to care that supports the nervous system and reconnects the body to its natural rhythm. Through gentle, specific techniques, we help create the conditions for healing, regulation, and long term vitality.",
+  },
+  {
+    title: "Pediatric Care",
+    image: "/images/pediatric.jpg",
+    alt: "Gentle chiropractic care for a child",
+    text: "Gentle, nervous system-centered chiropractic care to support healthy development, emotional regulation, sleep, digestion, and growing bodies from infancy through adolescence.",
+  },
+  {
+    title: "The Autonomic Regulation Method™",
+    image: "/images/arm.jpg",
+    alt: "Dr. Kelsey working with a patient lying down",
+    text: "A clinically guided method, developed by Dr. Kelsey, that stabilizes the nervous system, reduces inflammatory patterns, and restores the body's ability to adapt and heal. This approach moves the body out of survival mode and into a state where true repair and regulation can occur.",
+  },
+];
+
+const faqs = [
+  {
+    q: "What makes Sacred Flow different?",
+    a: "We focus on the nervous system as the foundation of health and healing. Care is gentle, specific, and designed to support regulation, adaptability, and long term function, rather than chasing symptoms or short term fixes.",
+  },
+  {
+    q: "Who do you typically work with?",
+    a: "We support women and families navigating chronic stress, pain, autoimmune conditions, hormonal imbalance, fatigue, and nervous system dysregulation. Many of our patients come in after trying multiple approaches and are ready for a more structured, root-cause model of care.",
+  },
+  {
+    q: "Do I need to be in pain to come in?",
+    a: "No. Many patients seek care to improve regulation, resilience, and overall function rather than address acute pain. Symptoms are one expression of how the nervous system is adapting to stress.",
+  },
+  {
+    q: "What is the Autonomic Regulation Method™?",
+    a: "A structured approach to care designed to stabilize the nervous system, reduce inflammatory patterns, and restore the body's ability to adapt and heal. It helps shift the body out of chronic stress patterns into a more regulated, resilient state.",
+  },
+  {
+    q: "What does a visit look like?",
+    a: "Each visit is individualized and may include gentle chiropractic care, Network Spinal, somatic integration techniques, and supportive therapeutic modalities based on your body's needs that day.",
+  },
+  {
+    q: "How quickly will I see results?",
+    a: "Most patients begin noticing early shifts in sleep, stress tolerance, energy, or symptom patterns within the first several weeks. This work is progressive and designed to create lasting change over time.",
+  },
+  {
+    q: "Do you bill insurance?",
+    a: "While most of our patients choose to invest in their care directly, we are able to bill select Regence, Premera, and UnitedHealthcare plans. Because coverage and network participation vary by individual plan, we recommend contacting your insurance provider directly to confirm that Sacred Flow Chiropractic & Wellness is in-network with your specific policy.",
+  },
+];
 
 export default function Home() {
   return (
     <>
+      {/* Hero */}
       <section className="hero">
-        <div className="wrap hero-grid">
-          <div>
-            <p className="eyebrow">Chiropractor in Lacey, WA</p>
-            <h1>Gentle, nervous-system-based chiropractic care</h1>
-            <p className="lead">
-              Sacred Flow is a calm, trauma-informed space for individuals and families, from pregnancy and
-              the postpartum season to little ones and every age in between.
-            </p>
-            <div className="actions">
-              <a className="btn" href={site.bookingUrl} target="_blank" rel="noopener">Book online</a>
-              <Link className="btn btn-ghost" href="/contact/">Ask a question</Link>
-            </div>
-          </div>
-          {/* Replace with a photo of Dr. Kelsey or the clinic: <Image src="/images/..." /> */}
-          <div className="hero-art" aria-hidden="true">Photo of Dr. Kelsey</div>
+        <div className="hero-inner">
+          <p className="hero-eyebrow">Gentle · Nervous System-Centered · Holistic</p>
+          <h1 className="hero-title">
+            Sacred Flow
+            <span className="hero-sub">Chiropractic &amp; Wellness</span>
+          </h1>
+          <p className="hero-text">Your home for gentle, nervous system-centered chiropractic care in Lacey, WA.</p>
+          <a className="btn btn-teal" href={site.bookingUrl} target="_blank" rel="noopener">
+            Schedule an Appointment
+          </a>
         </div>
       </section>
 
-      <section className="alt">
-        <div className="wrap split">
-          <div>
-            <p className="eyebrow">Meet Dr. Kelsey</p>
-            <h2>Care that meets you where you are</h2>
+      {/* Personal welcome */}
+      <section className="section welcome">
+        <div className="wrap center">
+          <p className="eyebrow">A Personal Welcome</p>
+          <h2>Begin Your Sacred Flow Journey</h2>
+          <span className="rule" />
+          <p className="intro">
+            Before your first visit, Dr. Kelsey would love to introduce herself, share what Sacred Flow is all
+            about, and help you feel at home before you even walk through the door.
+          </p>
+          <div className="video-frame">
+            {/* Swap this placeholder for the welcome video once we have the file:
+                <video src="/videos/welcome.mp4" controls preload="metadata" poster="/images/welcome-poster.jpg" /> */}
+            <div className="video-placeholder">Welcome video coming soon</div>
+          </div>
+        </div>
+      </section>
+
+      {/* About */}
+      <section id="about" className="section about">
+        <div className="wrap about-grid">
+          <div className="about-photo">
+            <Image
+              src="/images/kelsey.jpg"
+              alt="Dr. Kelsey Clevenger, DC"
+              width={558}
+              height={469}
+              sizes="(max-width: 860px) 100vw, 45vw"
+            />
           </div>
           <div>
+            <p className="eyebrow">About Our Care</p>
+            <h2>Meet Dr. Kelsey</h2>
+            <span className="rule rule-left" />
             <p>
-              Dr. Kelsey Clevenger, DC, offers gentle chiropractic care that focuses on the nervous system and
-              how your body adapts to stress. She is Webster trained and a BIRTHFIT coach, with a special love
-              for supporting families through pregnancy, postpartum and childhood.
+              At Sacred Flow Chiropractic &amp; Wellness, care is rooted in connection, presence, and a deep respect
+              for the body&apos;s innate intelligence. Rather than chasing symptoms, we focus on regulating the nervous
+              system, the foundation of healing, so the body can shift out of stress and into a state where true repair
+              and transformation can occur. Each session is intentionally designed, blending gentle chiropractic care,
+              Network Spinal, somatic integration, and supportive therapies to help release stored tension, restore
+              flow, and reconnect you to your body&apos;s natural rhythm.
             </p>
-            <Link href="/about/" className="more">More about Dr. Kelsey →</Link>
+            <p>
+              Dr. Kelsey&apos;s approach is both clinical and deeply human, creating a space where patients feel seen,
+              safe, and supported in their healing process. She works with women, families, and individuals navigating
+              everything from chronic pain and stress to pregnancy and pediatric care, guiding them back to a more
+              regulated, connected, and resilient state. This is not quick fix care. It&apos;s a partnership in
+              healing, where your body is met exactly where it is and supported in moving toward greater ease,
+              vitality, and alignment.
+            </p>
+            <a className="btn btn-gold btn-small" href={site.bookingUrl} target="_blank" rel="noopener">
+              Schedule an Appointment
+            </a>
           </div>
         </div>
       </section>
 
-      <section>
-        <div className="wrap">
-          <p className="eyebrow">Services</p>
-          <h2>How we can support you</h2>
-          <div className="cards">
+      {/* Services */}
+      <section id="services" className="section services">
+        <div className="wrap center">
+          <h2>The Services We Offer</h2>
+          <span className="rule rule-light" />
+          <div className="service-cards">
             {services.map((s) => (
-              <div className="card" key={s.slug}>
-                <h3>{s.title}</h3>
-                <p>{s.summary}</p>
-                <Link className="more" href={`/services/${s.slug}/`}>Learn more →</Link>
-              </div>
+              <article className="service-card" key={s.title}>
+                <Image src={s.image} alt={s.alt} width={432} height={361} sizes="(max-width: 860px) 100vw, 33vw" />
+                <div className="service-body">
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="sand">
-        <div className="wrap narrow faq">
-          <h2 className="center">Questions people often ask</h2>
-          <details>
-            <summary>Is the care gentle?</summary>
-            <p>Yes. Care at Sacred Flow is gentle and tailored to you. Dr. Kelsey will talk you through everything before your first adjustment.</p>
-          </details>
-          <details>
-            <summary>Do you see children and pregnant clients?</summary>
-            <p>Yes. Dr. Kelsey is Webster trained and works with families through pregnancy, postpartum and childhood.</p>
-          </details>
-          <details>
-            <summary>Do you take insurance?</summary>
-            <p>Sacred Flow offers care outside insurance-driven models. Reach out and we&apos;ll happily explain how visits work.</p>
-          </details>
-          <details>
-            <summary>What&apos;s the best way to reach you?</summary>
-            <p>Texting is preferred: <a href={site.smsHref}>{site.phone}</a>. You can also email <a href={`mailto:${site.email}`}>{site.email}</a> or <Link href="/contact/">send a message</Link>.</p>
-          </details>
+      {/* FAQ */}
+      <section id="faq" className="section faq">
+        <div className="wrap narrow">
+          <h2 className="center">Frequently Asked Questions</h2>
+          <span className="rule" />
+          <div className="faq-list">
+            {faqs.map((f) => (
+              <details key={f.q}>
+                <summary>{f.q}</summary>
+                <p>{f.a}</p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
 
-      <BookingCta />
+      {/* Contact */}
+      <section id="contact" className="section contact">
+        <div className="wrap contact-grid">
+          <div>
+            <p className="eyebrow">Get in Touch</p>
+            <h2>Let&apos;s Connect!</h2>
+            <span className="rule rule-left" />
+            <p className="contact-intro">
+              Please submit your information below and a member of our team will reach out to you shortly.
+            </p>
+            <div className="form-card">
+              <ContactForm />
+            </div>
+          </div>
+          <aside>
+            <div className="info-card">
+              <div className="info-row">
+                <span className="info-icon"><PinIcon /></span>
+                <div>
+                  <p className="info-label">Find Us</p>
+                  <a href={mapsUrl} target="_blank" rel="noopener">
+                    {site.address.street}
+                    <br />
+                    {site.address.city}, {site.address.region} {site.address.postalCode}
+                  </a>
+                </div>
+              </div>
+              <div className="info-row">
+                <span className="info-icon"><MailIcon /></span>
+                <div>
+                  <p className="info-label">We Love Email!</p>
+                  <a href={`mailto:${site.email}`}>{site.email}</a>
+                </div>
+              </div>
+              <div className="info-row">
+                <span className="info-icon"><PhoneIcon /></span>
+                <div>
+                  <p className="info-label">Text Is Best!</p>
+                  <a href={site.smsHref}>{site.phone}</a>
+                </div>
+              </div>
+            </div>
+            <iframe
+              className="map"
+              src={mapsEmbedUrl}
+              title={`Map to ${site.name}`}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </aside>
+        </div>
+      </section>
     </>
   );
 }

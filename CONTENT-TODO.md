@@ -1,6 +1,6 @@
-# Before launch: content for Kelsey to write or confirm
+# Before launch: what's still needed
 
-The site's design, pages and wording are a first draft. Everything below is Kelsey's call.
+The site now matches the look and wording of the current sacredflow.life.
 
 ## Must do before launch
 
@@ -8,18 +8,15 @@ The site's design, pages and wording are a first draft. Everything below is Kels
 - [ ] **Terms of Use** (`src/app/terms-of-use/page.tsx`): same, from sacredflow.life/terms-of-use/.
 - [ ] Tell Tyler or Tash before switching forms, so they can point the new-lead alert at the `ls - website` tag.
 
-## Write or confirm
+## Files from Kelsey
 
-- [ ] Home page wording and FAQ answers
-- [ ] About page: your story, vision, and "A note from Dr. Kelsey" letter
-- [ ] What to Expect: the real first-visit steps, and your pricing approach and rates
-- [ ] Each service page: your own description of Network Spinal, the Autonomic Regulation Method, Webster, BIRTHFIT, NET and SRI
-- [ ] Which services to keep (and whether functional diagnostic medicine gets a page)
-- [ ] Massage memberships, prices and add-ons (the old prices may be out of date)
-- [ ] Photos: Dr. Kelsey and the clinic (the home page has a placeholder)
-- [ ] Logo, if you have one (the header currently uses text)
-- [ ] Colors and fonts (`src/app/globals.css`)
-- [ ] Testimonials: none are on the site. Washington's WAC 246-808-625 requires a notarized patient statement before a testimonial is used in advertising.
-- [ ] Chat widget: not included. If you want to keep it, copy the `widgets.leadconnectorhq.com` script tag from the current site.
+- [ ] **Logo**, original file (the current one was cut from a screenshot)
+- [ ] **Photo of Dr. Kelsey** and the **three service photos**, original files (same reason)
+- [ ] **Welcome video** file (the welcome section shows a placeholder)
+- [ ] **Facebook page address**, for the Facebook icon
 
-Look for `{/* Kelsey: ... */}` comments in the page files. They mark each spot that needs your words.
+## Decide
+
+- [ ] **Reviews section** ("What People Are Saying"): not included yet. Washington's WAC 246-808-625 requires a notarized patient statement before a testimonial is used in advertising, so check before adding it back.
+- [ ] **"BECOMING" event banner** (Jan 16, 2027): add it, and where should it link?
+- [ ] **Chat widget and accessibility button** from the current site: these are scripts from Connect. Ask Tyler or Tash for the chat widget code if you want to keep it.

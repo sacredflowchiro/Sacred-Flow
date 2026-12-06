@@ -34,8 +34,11 @@ export const consentText = {
 } as const;
 
 export const nav = [
-  { href: "/about/", label: "About" },
-  { href: "/services/", label: "Services" },
-  { href: "/what-to-expect/", label: "What to Expect" },
-  { href: "/contact/", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#services", label: "Services" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ] as const;
+
+export const tagline =
+  "Nervous system care rooted in connection, presence, and your body\u2019s innate intelligence.";

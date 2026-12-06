@@ -2,6 +2,11 @@ import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
+import "@fontsource/cormorant-garamond/500.css";
+import "@fontsource/cormorant-garamond/600.css";
+import "@fontsource/jost/300.css";
+import "@fontsource/jost/400.css";
+import "@fontsource/jost/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,11 +16,12 @@ export const metadata: Metadata = {
     template: "%s | Sacred Flow Chiropractic & Wellness",
   },
   description:
-    "Gentle, nervous-system-based chiropractic care in Lacey, WA with Dr. Kelsey Clevenger, DC. Pregnancy, postpartum, pediatric and family care.",
+    "Your home for gentle, nervous system-centered chiropractic care in Lacey, WA. Chiropractic care, pediatric care and the Autonomic Regulation Method with Dr. Kelsey Clevenger, DC.",
+  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
   openGraph: { siteName: site.name, locale: "en_US", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#f6f1e9" };
+export const viewport: Viewport = { themeColor: "#19423e" };
 
 // Structured data so Google can match the site to the Business Profile.
 const localBusiness = {

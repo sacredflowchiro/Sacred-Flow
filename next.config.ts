@@ -6,13 +6,17 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
 
   async redirects() {
-    // Old page addresses from earlier versions of the site.
-    // /about and /what-to-expect still exist, so they need no redirect.
+    // Old page addresses from earlier versions of the site, sent to the
+    // closest section of the home page.
+    const to = (destination: string) => ({ destination, statusCode: 301 as const });
     return [
-      { source: "/investment", destination: "/what-to-expect/", statusCode: 301 },
-      { source: "/massage-&-bodywork", destination: "/services/massage-bodywork/", statusCode: 301 },
-      { source: "/massage-%26-bodywork", destination: "/services/massage-bodywork/", statusCode: 301 },
-      { source: "/a-note-from-dr-kelsey", destination: "/about/", statusCode: 301 },
+      { source: "/about", ...to("/#about") },
+      { source: "/a-note-from-dr-kelsey", ...to("/#about") },
+      { source: "/what-to-expect", ...to("/#faq") },
+      { source: "/investment", ...to("/#faq") },
+      { source: "/massage-&-bodywork", ...to("/#services") },
+      { source: "/massage-%26-bodywork", ...to("/#services") },
+      { source: "/contact", ...to("/#contact") },
     ];
   },
 };

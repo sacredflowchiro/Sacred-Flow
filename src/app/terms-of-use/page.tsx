@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function TermsofUsePage() {
   return (
-    <section className="page-hero">
+    <section className="page">
       <div className="wrap narrow prose">
         <h1>Terms of Use</h1>
         <div className="placeholder-note">
