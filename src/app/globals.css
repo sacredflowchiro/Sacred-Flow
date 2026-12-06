@@ -154,8 +154,10 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
 .lounge-list strong { font-weight: 500; color: var(--teal-deep); }
 
 .net-card { grid-template-columns: 1.35fr 1fr; align-items: center; }
-.net-media { background: #0f1d2b; height: 100%; display: grid; align-items: center; }
-.net-media iframe, .net-media video { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+.net-media { background: var(--teal); height: 100%; display: grid; align-items: center; }
+.net-check { padding: clamp(2rem, 4vw, 3rem); color: rgba(255,255,255,0.9); text-align: center; }
+.net-check .eyebrow { color: var(--gold); margin-bottom: 0.75rem; }
+.net-check-title { font-family: var(--serif); font-size: 1.75rem; line-height: 1.2; color: var(--white); margin-bottom: 0.9rem; }
 
 /* FAQ */
 .faq { background: var(--cream); }

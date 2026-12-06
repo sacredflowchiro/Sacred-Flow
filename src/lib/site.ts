@@ -50,3 +50,6 @@ export const eventBanner = {
   line2: "BECOMING \u00b7 Explore & Get Tickets!",
   url: "https://www.tickettailor.com/events/limitlessimpactllc/2519772",
 };
+
+// NET Wellness Check. If NET gives Kelsey a personal practitioner link, put it here.
+export const wellnessCheckUrl = "https://www.wellnesscheckonline.com/check1.php";

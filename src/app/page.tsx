@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
-import { eventBanner, mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
+import { eventBanner, mapsEmbedUrl, mapsUrl, site, wellnessCheckUrl } from "@/lib/site";
 
 const services = [
   {
@@ -217,8 +217,14 @@ export default function Home() {
               </p>
             </div>
             <div className="net-media">
-              {/* The NET video embed goes here once we have the link. */}
-              <div className="video-placeholder">Video coming soon</div>
+              <div className="net-check">
+                <p className="eyebrow">Free Online Wellness Check</p>
+                <p className="net-check-title">Curious whether NET is right for you?</p>
+                <p>Take the short online Wellness Check to explore how stress may be showing up in your body.</p>
+                <a className="btn btn-gold btn-small" href={wellnessCheckUrl} target="_blank" rel="noopener">
+                  Take the Wellness Check
+                </a>
+              </div>
             </div>
           </article>
         </div>

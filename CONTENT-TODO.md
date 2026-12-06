@@ -15,6 +15,7 @@ The site now matches the look and wording of the current sacredflow.life.
 - [ ] **Welcome video** file (the welcome section shows a placeholder)
 - [ ] **Facebook page address**, for the Facebook icon
 - [ ] **Recovery Lounge photo** (the card shows a warm glow placeholder)
+- [ ] **NET Wellness Check link**: currently the general link. Ask NET for a personal practitioner link so results come to Kelsey, then update `wellnessCheckUrl` in `src/lib/site.ts`
 
 ## Decide
 
