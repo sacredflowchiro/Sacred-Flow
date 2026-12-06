@@ -200,6 +200,7 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
 .consent { border: 0; padding: 0; margin: 0.25rem 0 0; display: grid; gap: 0.9rem; }
 .consent .check { display: grid; grid-template-columns: auto 1fr; gap: 0.7rem; align-items: start; font-size: 0.8rem; color: #555; line-height: 1.55; }
 .consent input[type="checkbox"] { width: 1.05rem; height: 1.05rem; margin-top: 0.15rem; accent-color: var(--teal); }
+.consent .check-required { color: #333; font-size: 0.88rem; }
 .consent-links { font-size: 0.8rem; margin: 0; }
 .contact-form .btn { width: 100%; border-radius: 8px; background: var(--teal); color: var(--white); }
 .contact-form .btn:hover { background: var(--teal-deep); }

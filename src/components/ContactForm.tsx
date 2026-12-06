@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { consentText, site, wellnessCheckUrl } from "@/lib/site";
+import { consentText, contactConsentText, site, wellnessCheckUrl } from "@/lib/site";
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "error"; message: string };
 
@@ -56,6 +56,7 @@ export default function ContactForm({ variant = "contact" }: { variant?: Variant
           formType: variant,
           consentTransactional: fd.get("consentTransactional") === "on",
           consentMarketing: fd.get("consentMarketing") === "on",
+          contactConsent: fd.get("contactConsent") === "on",
           website: fd.get("website"),
           startedAt: startedAt.current,
         }),
@@ -122,8 +123,8 @@ export default function ContactForm({ variant = "contact" }: { variant?: Variant
           <input name="email" type="email" autoComplete="email" required maxLength={200} />
         </label>
         <label>
-          Mobile phone
-          <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="(360) 555-0123" />
+          {isWellness ? <span>Mobile phone <span aria-hidden="true">*</span></span> : "Mobile phone"}
+          <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder="(360) 555-0123" required={isWellness} />
         </label>
       </div>
       {!isWellness && (
@@ -143,7 +144,13 @@ export default function ContactForm({ variant = "contact" }: { variant?: Variant
       </div>
 
       <fieldset className="consent">
-        <legend className="sr-only">Text message consent (optional)</legend>
+        <legend className="sr-only">Contact consent</legend>
+        {isWellness && (
+          <label className="check check-required">
+            <input type="checkbox" name="contactConsent" required />
+            <span>{contactConsentText} <span aria-hidden="true">*</span></span>
+          </label>
+        )}
         <label className="check">
           <input type="checkbox" name="consentTransactional" />
           <span><ConsentWithLinks text={consentText.transactional} /></span>

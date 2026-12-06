@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { consentText } from "@/lib/site";
+import { consentText, contactConsentText } from "@/lib/site";
 
 // Sends website contact-form leads into Connect (GoHighLevel / LeadConnector).
 // The token is read here, on the server, and never reaches the browser.
@@ -28,6 +28,7 @@ type LeadInput = {
   message: string;
   consentTransactional: boolean;
   consentMarketing: boolean;
+  contactConsent: boolean;
 };
 
 const str = (v: unknown, max: number) =>
@@ -43,7 +44,7 @@ function normalizePhone(raw: string): string {
   return "";
 }
 
-function validate(body: Record<string, unknown>):
+function validate(body: Record<string, unknown>, isWellness: boolean):
   | { ok: true; lead: LeadInput }
   | { ok: false; error: string } {
   const lead: LeadInput = {
@@ -54,6 +55,7 @@ function validate(body: Record<string, unknown>):
     message: str(body.message, 3000),
     consentTransactional: body.consentTransactional === true,
     consentMarketing: body.consentMarketing === true,
+    contactConsent: body.contactConsent === true,
   };
 
   if (!lead.firstName) return { ok: false, error: "Please enter your first name." };
@@ -62,6 +64,10 @@ function validate(body: Record<string, unknown>):
     const normalized = normalizePhone(lead.phone);
     if (!normalized) return { ok: false, error: "Please enter a 10-digit US phone number." };
     lead.phone = normalized;
+  }
+  if (isWellness && !lead.phone) return { ok: false, error: "Please enter your mobile number." };
+  if (isWellness && !lead.contactConsent) {
+    return { ok: false, error: "Please check the box agreeing to be contacted by email and phone to continue." };
   }
   if ((lead.consentTransactional || lead.consentMarketing) && !lead.phone) {
     return { ok: false, error: "Please add your mobile number so we can text you." };
@@ -106,6 +112,7 @@ function buildNote(lead: LeadInput, ip: string | null, form: (typeof FORMS)[Form
     "Message:",
     lead.message || "(none)",
     "",
+    ...(lead.contactConsent ? [`Email and phone call consent: YES, checked: "${contactConsentText}"`, ""] : []),
     "Texting consent:",
     `- Appointment texts: ${lead.consentTransactional ? "YES, checked" : "No"}`,
     `- Marketing texts: ${lead.consentMarketing ? "YES, checked" : "No"}`,
@@ -140,12 +147,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  const result = validate(body);
+  const isWellness = body.formType === "wellness";
+  const result = validate(body, isWellness);
   if (!result.ok) {
     return NextResponse.json({ ok: false, error: result.error }, { status: 400 });
   }
   const lead = result.lead;
-  const form = FORMS[body.formType === "wellness" ? "wellness" : "contact"];
+  const form = FORMS[isWellness ? "wellness" : "contact"];
 
   const token = process.env.GHL_PRIVATE_INTEGRATION_TOKEN;
   const locationId = process.env.GHL_LOCATION_ID;

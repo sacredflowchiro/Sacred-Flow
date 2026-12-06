@@ -51,5 +51,10 @@ export const eventBanner = {
   url: "https://www.tickettailor.com/events/limitlessimpactllc/2519772",
 };
 
+// Required on the Wellness Check sign-up. Covers email and phone calls only;
+// the two texting boxes stay optional, as A2P registration requires.
+export const contactConsentText =
+  "Yes, Sacred Flow Chiropractic and Wellness may contact me by email and phone call about NET and my Wellness Check results.";
+
 // NET Wellness Check. If NET gives Kelsey a personal practitioner link, put it here.
 export const wellnessCheckUrl = "https://www.wellnesscheckonline.com/check1.php";
