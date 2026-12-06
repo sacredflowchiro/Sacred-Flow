@@ -13,7 +13,7 @@ const FORMS = {
   contact: { source: "Website form", tags: ["ls - website"], noteTitle: "Website contact form submission" },
   wellness: {
     source: "Website - NET Wellness Check",
-    tags: ["ls - website", "net wellness check"],
+    tags: ["ls - website", "lead", "wellness check"],
     noteTitle: "Signed up for the NET Wellness Check on the website (then sent on to the Wellness Check)",
   },
 } as const;
