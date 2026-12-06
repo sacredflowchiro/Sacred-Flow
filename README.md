@@ -28,7 +28,7 @@ See `CONTENT-TODO.md` for everything Kelsey still needs to write or confirm befo
    - `POST /contacts/{id}/notes` saves the message and a texting-consent record: which boxes were checked, the date and time, the phone number, the visitor's IP and the exact wording shown.
 5. The visitor sees a thank-you message. If something fails, they're asked to text, call or email instead.
 
-The NET Wellness Check sign-up page (`/wellness-check/`) uses the same form and route, without the message box. Those leads get the source "Website - NET Wellness Check" and the tags `ls - website`, `lead` and `wellness check`, and are then sent on to the Wellness Check. The Wellness Check link is `wellnessCheckUrl` in `src/lib/site.ts`.
+The NET Wellness Check sign-up page (`/wellness-check/`) uses the same form and route, without the message box. Those leads get the source "Website - NET Wellness Check" and the tags `ls - website`, `lead` and `net wellness check`, and are then sent on to the Wellness Check. The Wellness Check link is `wellnessCheckUrl` in `src/lib/site.ts`.
 
 ## Environment variables
 
