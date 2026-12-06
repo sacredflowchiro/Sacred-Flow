@@ -200,6 +200,27 @@ export default function Home() {
               </a>
             </div>
           </article>
+
+          <article className="lounge-card net-card">
+            <div className="lounge-body">
+              <h3>Neuro Emotional Technique (NET)</h3>
+              <p>
+                Neuro Emotional Technique is a gentle mind-body approach that looks at how unresolved stress can be held in
+                the body. Using simple muscle testing, Dr. Kelsey identifies stress patterns your nervous system may still be
+                carrying, then guides you through a brief, supported process with light contacts along the spine to help your
+                body let them go.
+              </p>
+              <p>
+                You don&apos;t need to relive or talk through past experiences in detail. NET is designed to help the body move
+                out of old stress responses and into a calmer, more regulated state, and it pairs naturally with your
+                chiropractic care.
+              </p>
+            </div>
+            <div className="net-media">
+              {/* The NET video embed goes here once we have the link. */}
+              <div className="video-placeholder">Video coming soon</div>
+            </div>
+          </article>
         </div>
       </section>
 

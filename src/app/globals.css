@@ -153,6 +153,10 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
 .lounge-list li::marker { color: var(--gold); }
 .lounge-list strong { font-weight: 500; color: var(--teal-deep); }
 
+.net-card { grid-template-columns: 1.35fr 1fr; align-items: center; }
+.net-media { background: #0f1d2b; height: 100%; display: grid; align-items: center; }
+.net-media iframe, .net-media video { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+
 /* FAQ */
 .faq { background: var(--cream); }
 .faq-list { border-top: 1px solid var(--line); }
@@ -237,6 +241,7 @@ a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
   .service-cards { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
   .lounge-card { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
   .lounge-visual { min-height: 200px; }
+  .net-card { grid-template-columns: 1fr; }
   .about p { text-align: left; }
   .contact-form .row { grid-template-columns: 1fr; }
   .header-right .btn { padding: 0.7rem 1.1rem; font-size: 0.72rem; letter-spacing: 0.1em; }
