@@ -1,7 +1,7 @@
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/Icons";
-import { mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
+import { eventBanner, mapsEmbedUrl, mapsUrl, site } from "@/lib/site";
 
 const services = [
   {
@@ -60,6 +60,19 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="hero">
+        {eventBanner.show && (
+          eventBanner.url ? (
+            <a className="event-ribbon" href={eventBanner.url} target="_blank" rel="noopener">
+              <span className="event-line1">{eventBanner.line1}</span>
+              <span className="event-line2">{eventBanner.line2}</span>
+            </a>
+          ) : (
+            <div className="event-ribbon">
+              <span className="event-line1">{eventBanner.line1}</span>
+              <span className="event-line2">{eventBanner.line2}</span>
+            </div>
+          )
+        )}
         <div className="hero-inner">
           <p className="hero-eyebrow">Gentle · Nervous System-Centered · Holistic</p>
           <h1 className="hero-title">

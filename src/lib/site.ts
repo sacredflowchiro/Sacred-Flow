@@ -42,3 +42,11 @@ export const nav = [
 
 export const tagline =
   "Nervous system care rooted in connection, presence, and your body\u2019s innate intelligence.";
+
+// Gold corner banner on the home page. Set show: false to hide it after the event.
+export const eventBanner = {
+  show: true,
+  line1: "Live Personal Growth Event \u00b7 Jan 16, 2027",
+  line2: "BECOMING \u00b7 Explore & Get Tickets!",
+  url: "", // Ticket Tailor link goes here
+};

@@ -18,5 +18,5 @@ The site now matches the look and wording of the current sacredflow.life.
 ## Decide
 
 - [ ] **Reviews section** ("What People Are Saying"): not included yet. Washington's WAC 246-808-625 requires a notarized patient statement before a testimonial is used in advertising, so check before adding it back.
-- [ ] **"BECOMING" event banner** (Jan 16, 2027): add it, and where should it link?
+- [ ] **"BECOMING" event banner**: added. Still needs the Ticket Tailor link (`eventBanner.url` in `src/lib/site.ts`). Set `show: false` after the event.
 - [ ] **Chat widget and accessibility button** from the current site: these are scripts from Connect. Ask Tyler or Tash for the chat widget code if you want to keep it.

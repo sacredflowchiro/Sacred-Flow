@@ -95,6 +95,18 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .hero-text { font-size: clamp(1.1rem, 2vw, 1.45rem); max-width: 640px; margin: 1.75rem auto 2.5rem; color: rgba(255,255,255,0.95); }
 
+/* Event ribbon: diagonal gold banner in the hero's top-left corner */
+.hero { position: relative; overflow: hidden; }
+.event-ribbon {
+  position: absolute; top: 72px; left: -120px; width: 640px; transform: rotate(-22deg);
+  background: var(--gold); color: var(--teal-deep); text-decoration: none; text-align: center;
+  padding: 0.7rem 0 0.75rem; box-shadow: 0 6px 18px rgba(0,0,0,0.15); z-index: 2;
+  display: flex; flex-direction: column; line-height: 1.35;
+}
+a.event-ribbon:hover { background: #d4b77e; color: var(--teal-deep); }
+.event-line1 { font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.82rem; }
+.event-line2 { font-weight: 500; font-size: 0.95rem; letter-spacing: 0.04em; }
+
 /* Welcome */
 .welcome { background: var(--white); }
 .intro { max-width: 760px; margin: 0 auto 3rem; font-size: 1.2rem; }
@@ -193,6 +205,10 @@ img { max-width: 100%; height: auto; display: block; }
 .placeholder-note { border: 2px dashed var(--gold-dark); background: #fbf3e4; padding: 1.25rem 1.5rem; border-radius: 12px; }
 .actions { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
 
+@media (max-width: 1000px) {
+  /* On smaller screens the banner becomes a straight bar across the top. */
+  .event-ribbon { position: static; transform: none; width: auto; margin: calc(-1 * clamp(5rem, 12vw, 9rem)) -1.5rem 3rem; padding: 0.6rem 1rem; }
+}
 @media (max-width: 860px) {
   .about-grid, .contact-grid, .footer-grid { grid-template-columns: 1fr; }
   .service-cards { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
