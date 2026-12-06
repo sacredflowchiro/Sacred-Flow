@@ -48,5 +48,5 @@ export const eventBanner = {
   show: true,
   line1: "Live Personal Growth Event \u00b7 Jan 16, 2027",
   line2: "BECOMING \u00b7 Explore & Get Tickets!",
-  url: "", // Ticket Tailor link goes here
+  url: "https://www.tickettailor.com/events/limitlessimpactllc/2519772",
 };
