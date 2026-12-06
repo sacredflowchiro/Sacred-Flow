@@ -14,6 +14,7 @@ The site now matches the look and wording of the current sacredflow.life.
 - [ ] **Photo of Dr. Kelsey** and the **three service photos**, original files (same reason)
 - [ ] **Welcome video** file (the welcome section shows a placeholder)
 - [ ] **Facebook page address**, for the Facebook icon
+- [ ] **Recovery Lounge photo** (the card shows a warm glow placeholder)
 
 ## Decide
 

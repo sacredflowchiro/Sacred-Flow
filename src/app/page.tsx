@@ -159,6 +159,47 @@ export default function Home() {
               </article>
             ))}
           </div>
+
+          <article className="lounge-card">
+            {/* Swap this glow for a photo of the Recovery Lounge once we have one:
+                <Image src="/images/recovery-lounge.jpg" alt="..." fill sizes="(max-width: 860px) 100vw, 40vw" /> */}
+            <div className="lounge-visual" aria-hidden="true">
+              <span className="lounge-glow" />
+            </div>
+            <div className="lounge-body">
+              <p className="eyebrow">New at Sacred Flow</p>
+              <h3>The Recovery Lounge at Sacred Flow</h3>
+              <p>
+                A quiet, self-led 30-minute session to rest, restore, and let your body integrate your care. Settle onto
+                a crystal-infused PEMF mat while red and near-infrared light gently surrounds you, then simply breathe and
+                let your nervous system soften.
+              </p>
+              <ul className="lounge-list">
+                <li>
+                  <strong>PEMF (pulsed electromagnetic field)</strong> uses gentle, low-frequency pulses that may support
+                  circulation, relaxation, better sleep, and the body&apos;s natural recovery processes.
+                </li>
+                <li>
+                  <strong>Far infrared</strong> offers deep, soothing warmth that helps tight muscles release and invites the
+                  body into a calm, rest-and-restore state.
+                </li>
+                <li>
+                  <strong>Red light</strong> may support cellular energy, healthy skin, and tissue repair at the surface.
+                </li>
+                <li>
+                  <strong>Near-infrared light</strong> reaches deeper into muscles and joints, where it may ease soreness and
+                  support recovery.
+                </li>
+                <li>
+                  <strong>Natural crystals</strong> layered within the mat hold and radiate gentle, even warmth, creating a
+                  grounding, deeply relaxing experience.
+                </li>
+              </ul>
+              <a className="btn btn-gold btn-small" href={site.bookingUrl} target="_blank" rel="noopener">
+                Book a Recovery Lounge Session
+              </a>
+            </div>
+          </article>
         </div>
       </section>
 
