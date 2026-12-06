@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Do you bill insurance?",
-    a: "While most of our patients choose to invest in their care directly, we are able to bill select Regence, Premera, and UnitedHealthcare plans. Because coverage and network participation vary by individual plan, we recommend contacting your insurance provider directly to confirm that Sacred Flow Chiropractic & Wellness is in-network with your specific policy.",
+    a: "While most of our patients choose to invest in their care directly, we are able to bill select Regence, Premera, UnitedHealthcare, Aetna, and Optum plans, as well as personal injury (auto insurance) claims. Because coverage and network participation vary by individual plan, we recommend contacting your insurance provider directly to confirm that Sacred Flow Chiropractic & Wellness is in-network with your specific policy.",
   },
 ];
 
